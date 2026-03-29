@@ -1,10 +1,11 @@
-package wordle.core;
+package wordle.Modelo;
+
+import wordle.i18n.Mensajes;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class EstadoJuego {
-    private final RepositorioPalabras repositorioPalabras;
     private final EvaluadorAdivinanza evaluador;
     private final int maxIntentos;
 
@@ -17,9 +18,8 @@ public class EstadoJuego {
 
     public EstadoJuego(RepositorioPalabras repositorioPalabras, int maxIntentos, EvaluadorAdivinanza evaluador) {
         if (maxIntentos <= 0) {
-            throw new IllegalArgumentException("maxIntentos debe ser mayor que 0.");
+            throw new IllegalArgumentException(Mensajes.get("err_max_intents"));
         }
-        this.repositorioPalabras = repositorioPalabras;
         this.evaluador = evaluador;
         this.maxIntentos = maxIntentos;
         this.palabraSecreta = repositorioPalabras.seleccionarPalabraSecreta();
@@ -52,7 +52,7 @@ public class EstadoJuego {
     // Devuelve el resultado del turno.
     public ResultadoTurno intentar(String adivinanza) {
         if (estaFinalizado()) {
-            throw new IllegalStateException("La partida ya está finalizada.");
+            throw new IllegalStateException(Mensajes.get("err_finalized"));
         }
 
         String normalizada = normalizarYValidarAdivinanza(adivinanza);
@@ -83,18 +83,18 @@ public class EstadoJuego {
 
     private String normalizarYValidarAdivinanza(String adivinanza) {
         if (adivinanza == null) {
-            throw new IllegalArgumentException("La adivinanza no puede ser nula.");
+            throw new IllegalArgumentException(Mensajes.get("err_null"));
         }
         String g = adivinanza.trim().toUpperCase();
 
         if (g.length() != 5) {
-            throw new IllegalArgumentException("La adivinanza debe tener exactamente 5 letras.");
+            throw new IllegalArgumentException(Mensajes.get("err_length"));
         }
 
         for (int i = 0; i < g.length(); i++) {
             char c = g.charAt(i);
             if (c < 'A' || c > 'Z') {
-                throw new IllegalArgumentException("La adivinanza debe contener solo letras A-Z (sin acentos).");
+                throw new IllegalArgumentException(Mensajes.get("err_chars"));
             }
         }
 

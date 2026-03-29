@@ -1,37 +1,30 @@
 package wordle.app;
 
-import wordle.core.EvaluadorAdivinanza;
-import wordle.core.EstadoJuego;
-import wordle.core.RepositorioPalabras;
-//import wordle.ui.InterfazConsola;
-import wordle.ui.InterfazVisual;
-
-import java.util.Arrays;
+import wordle.Modelo.EstadoJuego;
+import wordle.Modelo.EvaluadorAdivinanza;
+import wordle.Modelo.ListasPalabras;
+import wordle.Modelo.RepositorioPalabras;
+import wordle.Vista.InterfazVisual;
+import wordle.controlador.ControladorJuego;
 
 public class Principal {
     public static void main(String[] args) {
-        // Lista inventada por vos (ajustala si querés).
-        // Requisito para este mini-proyecto: 5 letras, sin acentos, solo A-Z.
-        var palabras = Arrays.asList(
-                "CASAS",
-                "HIELO",
-                "MUNDO",
-                "CAMPO",
-                "TARDE",
-                "NIEVE",
-                "LUCES",
-                "ROCAS",
-                "VOLAR",
-                "RUIDO"
-        );
-
-        var repositorio = new RepositorioPalabras(palabras);
+        var vista = new InterfazVisual();
         var evaluador = new EvaluadorAdivinanza();
-        var juego = new EstadoJuego(repositorio, 6, evaluador);
 
-        //var consola = new InterfazConsola(juego);
-        //consola.jugar();
-        InterfazVisual.iniciar(juego);
+        Runnable iniciarPartida = () -> {
+            var dificultad = vista.getDificultadSeleccionada();
+            var palabras = ListasPalabras.palabrasPara(dificultad);
+            var repositorio = new RepositorioPalabras(palabras);
+            var juego = new EstadoJuego(repositorio, dificultad.getIntentosMaximos(), evaluador);
+            var controlador = new ControladorJuego(juego, vista);
+            vista.setControladorJuego(controlador);
+            controlador.iniciarJuego();
+        };
+
+        vista.setAccionNuevaPartida(iniciarPartida);
+        iniciarPartida.run();
+        vista.mostrar();
     }
 }
 

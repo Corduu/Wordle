@@ -1,4 +1,4 @@
-package wordle.core;
+package wordle.Modelo;
 
 import java.util.List;
 import java.util.Random;

@@ -1,4 +1,4 @@
-package wordle.core;
+package wordle.Modelo;
 
 public enum EstadoLetra {
     VERDE,

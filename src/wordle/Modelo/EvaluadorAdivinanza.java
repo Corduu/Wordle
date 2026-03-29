@@ -1,4 +1,6 @@
-package wordle.core;
+package wordle.Modelo;
+
+import wordle.i18n.Mensajes;
 
 public class EvaluadorAdivinanza {
 
@@ -10,7 +12,7 @@ public class EvaluadorAdivinanza {
         adivinanza = adivinanza.toUpperCase();
 
         if (palabraSecreta.length() != 5 || adivinanza.length() != 5) {
-            throw new IllegalArgumentException("La palabra secreta y la adivinanza deben tener 5 letras.");
+            throw new IllegalArgumentException(Mensajes.get("err_eval_length"));
         }
 
         EstadoLetra[] resultado = new EstadoLetra[5];
